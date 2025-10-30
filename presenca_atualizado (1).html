@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de Presença</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      padding: 20px;
+      background-color: #f4f4f4;
+    }
+    h1 {
+      text-align: center;
+    }
+    input, button, select {
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+      font-size: 16px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: left;
+    }
+    th {
+      background-color: #f2f2f2;
+    }
+  </style>
+</head>
+<body>
+  <h1>Registro de Presença</h1>
+
+  <label for="buscaAluno">Buscar Aluno:</label>
+  <input type="text" id="buscaAluno" oninput="filtrarAlunos()" placeholder="Digite o nome do aluno">
+  <select id="listaAlunos"></select>
+
+  <label for="listaAulas">Selecione a Aula:</label>
+  <select id="listaAulas"></select>
+
+  <button onclick="registrarPresenca()">Enviar</button>
+  <button onclick="mostrarEditor()">Atualizar Listas</button>
+  <button onclick="novoAluno()">Novo Aluno</button>
+
+  <div id="editorListas" style="display:none">
+    <label for="editarAlunos">Editar Alunos (um por linha):</label>
+    <textarea id="editarAlunos" rows="5"></textarea>
+    <label for="editarAulas">Editar Aulas (um por linha):</label>
+    <textarea id="editarAulas" rows="5"></textarea>
+    <button onclick="salvarListas()">Salvar Listas</button>
+  </div>
+
+  <h2>Presenças Registradas</h2>
+  <table id="tabelaPresencas">
+    <thead>
+      <tr>
+        <th>Aluno</th>
+        <th>Aula</th>
+        <th>Data</th>
+        <th>Hora</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+    let alunos = ["Ana Souza", "Carlos Lima", "Fernanda Rocha"];
+    let aulas = ["Matemática", "História", "Ciências"];
+
+    function atualizarListas() {
+      const listaAlunos = document.getElementById('listaAlunos');
+      listaAlunos.innerHTML = '';
+      alunos.forEach(nome => {
+        const option = document.createElement('option');
+        option.value = nome;
+        option.textContent = nome;
+        listaAlunos.appendChild(option);
+      });
+
+      const listaAulas = document.getElementById('listaAulas');
+      listaAulas.innerHTML = '';
+      aulas.forEach(aula => {
+        const option = document.createElement('option');
+        option.value = aula;
+        option.textContent = aula;
+        listaAulas.appendChild(option);
+      });
+    }
+
+    function filtrarAlunos() {
+      const termo = document.getElementById('buscaAluno').value.toLowerCase();
+      const listaAlunos = document.getElementById('listaAlunos');
+      listaAlunos.innerHTML = '';
+      alunos.filter(nome => nome.toLowerCase().includes(termo)).forEach(nome => {
+        const option = document.createElement('option');
+        option.value = nome;
+        option.textContent = nome;
+        listaAlunos.appendChild(option);
+      });
+    }
+
+    function registrarPresenca() {
+      const nome = document.getElementById('listaAlunos').value;
+      const aula = document.getElementById('listaAulas').value;
+      const agora = new Date();
+      const data = agora.toLocaleDateString();
+      const hora = agora.toLocaleTimeString();
+      const tabela = document.getElementById('tabelaPresencas').querySelector('tbody');
+      const linha = tabela.insertRow();
+      linha.insertCell(0).textContent = nome;
+      linha.insertCell(1).textContent = aula;
+      linha.insertCell(2).textContent = data;
+      linha.insertCell(3).textContent = hora;
+    }
+
+    function mostrarEditor() {
+      document.getElementById('editorListas').style.display = 'block';
+      document.getElementById('editarAlunos').value = alunos.join('
+');
+      document.getElementById('editarAulas').value = aulas.join('
+');
+    }
+
+    function salvarListas() {
+      alunos = document.getElementById('editarAlunos').value.trim().split('
+').filter(x => x);
+      aulas = document.getElementById('editarAulas').value.trim().split('
+').filter(x => x);
+      atualizarListas();
+      document.getElementById('editorListas').style.display = 'none';
+    }
+
+    function novoAluno() {
+      const nomeNovo = prompt("Digite o nome do novo aluno:");
+      if (nomeNovo && !alunos.includes(nomeNovo)) {
+        alunos.push(nomeNovo);
+        atualizarListas();
+      }
+    }
+
+    window.onload = atualizarListas;
+  </script>
+</body>
+</html>

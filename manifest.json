@@ -1,0 +1,15 @@
+{
+  "name": "Registro de Presen\u00e7a",
+  "short_name": "Presen\u00e7a",
+  "start_url": "presenca_atualizado.html",
+  "display": "standalone",
+  "background_color": "#f4f4f4",
+  "theme_color": "#4CAF50",
+  "icons": [
+    {
+      "src": "icone_presenca.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
